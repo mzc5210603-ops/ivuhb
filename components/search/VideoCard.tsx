@@ -57,7 +57,7 @@ export const VideoCard = memo<VideoCardProps>(({
                 className="group cursor-pointer hover:translate-y-[-2px] transition-transform duration-200 ease-out block h-full"
             >
                 <Card
-                    className="p-0 flex flex-col h-full bg-[var(--bg-color)]/50 backdrop-blur-none saturate-100 shadow-sm border-[var(--glass-border)] hover:shadow-lg transition-shadow"
+                    className="p-0 flex flex-col h-full bg-[var(--bg-color)]/70 backdrop-blur-none saturate-100 shadow-[0_2px_10px_var(--shadow-color)] border-[var(--glass-border)] hover:shadow-[0_10px_30px_var(--shadow-color)] transition-all duration-300 ease-out transform hover:-translate-y-1"
                     hover={false}
                     blur={false}
                     style={{
@@ -65,13 +65,13 @@ export const VideoCard = memo<VideoCardProps>(({
                     }}
                 >
                     {/* Poster */}
-                    <div className="relative aspect-[2/3] bg-[color-mix(in_srgb,var(--glass-bg)_50%,transparent)] rounded-[var(--radius-2xl)] overflow-hidden">
+                    <div className="relative aspect-[3/4] bg-[color-mix(in_srgb,var(--glass-bg)_70%,transparent)] rounded-[var(--radius-2xl)] overflow-hidden border border-[var(--glass-border)]">
                         {video.vod_pic ? (
                             <Image
                                 src={video.vod_pic}
                                 alt={video.vod_name}
                                 fill
-                                className="object-cover rounded-[var(--radius-2xl)]"
+                                className="object-cover transition-transform duration-500 group-hover:scale-110 rounded-[var(--radius-2xl)]"
                                 sizes="(max-width: 640px) 33vw, (max-width: 1024px) 20vw, 16vw"
                                 loading="eager"
                                 unoptimized
@@ -94,15 +94,15 @@ export const VideoCard = memo<VideoCardProps>(({
                         </div>
 
                         {/* Badge Container */}
-                        <div className="absolute top-2 left-2 right-2 z-10 flex items-center justify-between gap-1">
+                        <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-1">
                             <div className="flex items-center gap-1 min-w-0">
                                 {video.sourceName && (
-                                    <Badge variant="primary" className="bg-[var(--accent-color)] flex-shrink-0 max-w-[50%] truncate">
+                                    <Badge variant="primary" className="bg-[var(--accent-color)]/90 hover:bg-[var(--accent-color)] flex-shrink-0 max-w-[50%] truncate text-xs font-bold">
                                         {video.sourceName}
                                     </Badge>
                                 )}
                                 {video.type_name && (
-                                    <Badge variant="secondary" className="flex-shrink-0 max-w-[40%] truncate text-[10px]">
+                                    <Badge variant="secondary" className="flex-shrink-0 max-w-[40%] truncate text-[10px] font-medium">
                                         {video.type_name}
                                     </Badge>
                                 )}
@@ -114,7 +114,7 @@ export const VideoCard = memo<VideoCardProps>(({
                         </div>
 
                         {/* Favorite Button - Top Right */}
-                        <div className={`absolute top-2 right-2 z-20 transition-opacity duration-200 ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
+                        <div className={`absolute top-3 right-3 z-20 transition-opacity duration-200 ${isActive ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}>
                             <FavoriteButton
                                 videoId={video.vod_id}
                                 source={video.source}
@@ -124,15 +124,15 @@ export const VideoCard = memo<VideoCardProps>(({
                                 type={video.type_name}
                                 year={video.vod_year}
                                 remarks={video.vod_remarks}
-                                size={16}
-                                className="shadow-md"
+                                size={18}
+                                className="shadow-lg"
                                 isPremium={isPremium}
                             />
                         </div>
 
                         {/* Overlay */}
                         <div
-                            className={`absolute inset-0 bg-black/60 transition-opacity duration-300 ${isActive ? 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
+                            className={`absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent transition-opacity duration-300 ${isActive ? 'opacity-100 lg:opacity-0 lg:group-hover:opacity-100' : 'opacity-0 lg:group-hover:opacity-100'
                                 }`}
                             style={{
                                 willChange: 'opacity',
@@ -140,17 +140,17 @@ export const VideoCard = memo<VideoCardProps>(({
                         >
                             <div className="absolute bottom-0 left-0 right-0 p-3">
                                 {isActive && (
-                                    <div className="lg:hidden text-white/90 text-xs mb-2 font-medium">
+                                    <div className="lg:hidden text-white/90 text-xs mb-2 font-bold">
                                         再次点击播放 →
                                     </div>
                                 )}
                                 {video.type_name && (
-                                    <Badge variant="secondary" className="text-xs mb-2">
+                                    <Badge variant="secondary" className="text-xs mb-2 bg-white/20 text-white">
                                         {video.type_name}
                                     </Badge>
                                 )}
                                 {video.vod_year && (
-                                    <div className="flex items-center gap-1 text-white/80 text-xs">
+                                    <div className="flex items-center gap-1 text-white/90 text-xs font-medium">
                                         <Icons.Calendar size={12} />
                                         <span>{video.vod_year}</span>
                                     </div>
@@ -166,22 +166,22 @@ export const VideoCard = memo<VideoCardProps>(({
 
                             return (
                                 <>
-                                    <h4 className="font-semibold text-sm text-[var(--text-color)] line-clamp-2 min-h-[2.5rem] mb-1">
+                                    <h4 className="font-bold text-sm text-[var(--text-color)] line-clamp-2 min-h-[2.5rem] mb-1 group-hover:text-[var(--accent-color)] transition-colors">
                                         {cleanTitle}
                                     </h4>
                                     <div className="flex items-center gap-1.5 flex-wrap">
                                         {resolution ? (
-                                            <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold text-white ${resolution.color}`}>
+                                            <span className={`inline-flex items-center px-2 py-0.5 rounded-[var(--radius-full)] text-[10px] font-bold text-white ${resolution.color}`}>
                                                 {resolution.label}
                                             </span>
                                         ) : isProbing ? (
-                                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold text-white/50 bg-gray-500/50 animate-pulse">
+                                            <span className="inline-flex items-center px-2 py-0.5 rounded-[var(--radius-full)] text-[10px] font-bold text-white/50 bg-gray-500/50 animate-pulse">
                                                 ...
                                             </span>
                                         ) : null}
                                     </div>
                                     {video.vod_lang && (
-                                        <p className="text-xs text-[var(--text-color-secondary)] mt-1">
+                                        <p className="text-xs text-[var(--text-color-secondary)] mt-1 font-medium">
                                             {video.vod_lang}
                                         </p>
                                     )}

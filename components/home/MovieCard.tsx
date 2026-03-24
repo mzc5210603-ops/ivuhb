@@ -46,14 +46,14 @@ export const MovieCard = memo(function MovieCard({ movie, onMovieClick }: MovieC
       onMouseEnter={(e) => (e.currentTarget.style.zIndex = '100')}
       onMouseLeave={(e) => (e.currentTarget.style.zIndex = '1')}
     >
-      <Card hover={false} className="p-0 h-full shadow-[0_2px_8px_var(--shadow-color)] hover:shadow-[0_8px_24px_var(--shadow-color)] transition-shadow duration-200 ease-out" blur={false}>
-        <div className="relative aspect-[2/3] bg-[var(--glass-bg)] rounded-[var(--radius-2xl)]">
+      <Card hover={false} className="p-0 h-full shadow-[0_2px_10px_var(--shadow-color)] hover:shadow-[0_10px_30px_var(--shadow-color)] transition-all duration-300 ease-out transform hover:-translate-y-1" blur={false}>
+        <div className="relative aspect-[3/4] bg-[var(--glass-bg)] rounded-[var(--radius-2xl)] overflow-hidden border border-[var(--glass-border)]">
           {!imageError ? (
             <Image
               src={movie.cover}
               alt={movie.title}
               fill
-              className="object-cover transition-transform duration-300 group-hover:scale-105 rounded-[var(--radius-2xl)]"
+              className="object-cover transition-transform duration-500 group-hover:scale-110 rounded-[var(--radius-2xl)]"
               sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 20vw"
               loading="eager"
               unoptimized
@@ -72,7 +72,7 @@ export const MovieCard = memo(function MovieCard({ movie, onMovieClick }: MovieC
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-[var(--glass-bg)] rounded-[var(--radius-2xl)]">
-              <p className="text-sm text-[var(--text-muted)]">暂无图片</p>
+              <p className="text-sm text-[var(--text-secondary)]">暂无图片</p>
             </div>
           )}
           {movie.rate && parseFloat(movie.rate) > 0 && (
@@ -83,17 +83,17 @@ export const MovieCard = memo(function MovieCard({ movie, onMovieClick }: MovieC
                 window.open(movie.url, '_blank', 'noopener,noreferrer');
               }}
               title="在豆瓣中查看"
-              className="absolute top-2 right-2 bg-black/80 hover:bg-black/90 px-2.5 py-1.5 flex items-center gap-1.5 rounded-[var(--radius-full)] z-20 hover:scale-105 transition-all shadow-md"
+              className="absolute top-3 right-3 bg-[var(--accent-color)]/90 hover:bg-[var(--accent-color)] px-3 py-1.5 flex items-center gap-1.5 rounded-[var(--radius-full)] z-20 hover:scale-110 transition-all shadow-lg"
             >
-              <Icons.Star size={12} className="text-yellow-400 fill-yellow-400" />
+              <Icons.Star size={12} className="text-white fill-white" />
               <span className="text-xs font-bold text-white">
                 {movie.rate}
               </span>
             </div>
           )}
         </div>
-        <div className="pt-3">
-          <h3 className="font-semibold text-sm text-center text-[var(--text-color)] line-clamp-2 group-hover:text-[var(--accent-color)] transition-colors">
+        <div className="p-3">
+          <h3 className="font-bold text-sm text-center text-[var(--text-color)] line-clamp-2 group-hover:text-[var(--accent-color)] transition-colors">
             {movie.title}
           </h3>
         </div>

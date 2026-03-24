@@ -77,7 +77,7 @@ export function SearchBox({ onSearch, onClear, initialQuery = '', placeholder = 
                 onBlur={handleInputBlur}
                 onKeyDown={handleKeyDown}
                 placeholder={placeholder}
-                className="text-base sm:text-lg pr-28 sm:pr-36 md:pr-44 truncate"
+                className="text-base sm:text-lg pr-28 sm:pr-36 md:pr-44 truncate rounded-[var(--radius-2xl)] border-[var(--glass-border)] focus:border-[var(--accent-color)] focus:ring-2 focus:ring-[var(--accent-color)]/20"
                 aria-label="搜索视频内容"
                 aria-expanded={isDropdownOpen}
                 aria-controls="search-history-dropdown"
@@ -85,12 +85,12 @@ export function SearchBox({ onSearch, onClear, initialQuery = '', placeholder = 
                 data-focusable
             />
 
-            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1 z-10">
+            <div className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-2 z-10">
                 {query && (
                     <button
                         type="button"
                         onClick={handleClear}
-                        className="p-2 text-[var(--text-color)] opacity-70 hover:opacity-100 transition-opacity touch-manipulation cursor-pointer"
+                        className="p-2 text-[var(--text-color)] opacity-70 hover:opacity-100 transition-opacity touch-manipulation cursor-pointer bg-[var(--glass-bg)] rounded-full hover:bg-[var(--glass-bg)]/80"
                         aria-label="清除搜索"
                     >
                         <Icons.X size={20} />
@@ -100,11 +100,11 @@ export function SearchBox({ onSearch, onClear, initialQuery = '', placeholder = 
                     type="submit"
                     disabled={!query.trim()}
                     variant="primary"
-                    className="px-3 sm:px-4 md:px-6"
+                    className="px-4 sm:px-6 md:px-8 rounded-[var(--radius-full)] bg-[var(--accent-color)] hover:bg-[var(--accent-color)]/90 transition-all transform hover:scale-105"
                 >
                     <span className="flex items-center gap-2">
                         <Icons.Search size={20} />
-                        <span className="hidden sm:inline">搜索</span>
+                        <span className="hidden sm:inline font-bold">搜索</span>
                     </span>
                 </Button>
             </div>
