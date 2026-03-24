@@ -55,23 +55,11 @@ export function Navbar({ onReset, isPremiumMode = false }: NavbarProps) {
                             </div>
                             <div className="flex flex-col min-w-0">
                                 <h1 className="text-lg sm:text-2xl font-bold text-[var(--text-color)] truncate">{siteConfig.name}</h1>
-                                <p className="text-xs text-[var(--text-color-secondary)] hidden sm:block truncate">{siteConfig.description}</p>
                             </div>
                         </Link>
 
                         <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
-                            {/* IPTV Link - only show if user has iptv_access or no auth configured */}
-                            {hasPermission('iptv_access') && (
-                            <Link
-                                href="/iptv"
-                                className="w-8 h-8 sm:w-10 sm:h-10 flex items-center justify-center rounded-[var(--radius-full)] bg-[var(--glass-bg)] border border-[var(--glass-border)] text-[var(--text-color)] hover:bg-[color-mix(in_srgb,var(--accent-color)_10%,transparent)] transition-all duration-200 cursor-pointer"
-                                aria-label="直播"
-                                title="直播"
-                                data-focusable
-                            >
-                                <Icons.TV size={16} className="sm:w-5 sm:h-5" />
-                            </Link>
-                            )}
+
 
                             {/* User Info */}
                             {session && (
