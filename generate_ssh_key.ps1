@@ -1,0 +1,1 @@
+ssh-keygen -t ed25519 -C "mzc5210603-ops@github" -f $env:USERPROFILE\.ssh\id_ed25519 -N ""
